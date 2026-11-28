@@ -15,10 +15,18 @@ import java.util.UUID;
 public class UploadService {
     private static final long CHUNK_SIZE = 5*1024*1024;
     private final RedisTemplate<String,Object> redisTemplate;
-    private final Map<String, UploadSession> session = new HashMap<>();
+    private final Map<String, UploadSession> sessions = new HashMap<>();
     public UploadSession initUpload(InitRequest request) {
         String uploadId = UUID.randomUUID().toString();
         int totalChunks = (int)Math.ceil((double) request.getFileSize() / CHUNK_SIZE);
-
+        UploadSession session = new UploadSession(
+                uploadId,
+                request.getFileName(),
+                totalChunks,
+                CHUNK_SIZE,
+                "INIT"
+        );
+        sessions.put(uploadId,session);
+        return session;
     }
 }
