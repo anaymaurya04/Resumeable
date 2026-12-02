@@ -1,4 +1,4 @@
-package com.anay.resumeable.controllers;
+package com.anay.resumeable.models;
 
 import lombok.Data;
 

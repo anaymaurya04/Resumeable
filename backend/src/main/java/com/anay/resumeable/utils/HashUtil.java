@@ -19,7 +19,6 @@ public class HashUtil {
             throw new RuntimeException("Error Calculating Hash",e);
         }
     }
-
     public static String sha256file(Path path){
         try {
             return hash(Files.readAllBytes(path));
@@ -29,6 +28,7 @@ public class HashUtil {
             throw new RuntimeException("Error calculating file hash",e);
         }
     }
+    
 
     private static String hash(byte[] chunkData) throws Exception {
         MessageDigest digest = MessageDigest.getInstance(SHA_256);
