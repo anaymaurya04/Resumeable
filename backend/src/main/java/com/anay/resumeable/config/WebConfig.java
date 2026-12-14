@@ -9,7 +9,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 public class WebConfig implements WebMvcConfigurer {
     @Override
     public void addCorsMappings(CorsRegistry registry){
-        registry.addMapping("**/api")
+        registry.addMapping("/upload/**")
                 .allowedOrigins("http://localhost:4200","http://localhost:8082")
                 .allowedMethods("GET","POST","DELETE","OPTIONS")
                 .allowedHeaders("*");

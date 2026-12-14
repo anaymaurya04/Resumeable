@@ -4,7 +4,6 @@ import com.anay.resumeable.models.InitRequest;
 import com.anay.resumeable.models.UploadSession;
 import com.anay.resumeable.models.UploadStatus;
 import com.anay.resumeable.services.UploadService;
-import jdk.jfr.StackTrace;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
